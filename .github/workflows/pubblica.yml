@@ -41,6 +41,10 @@ jobs:
       - name: Differenze con il sito online
         if: github.ref != 'refs/heads/main'
         run: |
+          # Controlla solo la forma dei dati, senza mostrarli
+          [[ "$FTP_USERNAME" =~ ^[0-9]+@aruba\.it$ ]] && echo "ESITO utente: forma corretta" || echo "ESITO utente: forma inattesa"
+          [[ "$LFTP_PASSWORD" =~ ^[[:space:]]|[[:space:]]$ ]] && echo "ESITO password: spazi o a capo ai bordi" || echo "ESITO password: nessuno spazio ai bordi"
+          [[ "$LFTP_PASSWORD" == "$FTP_USERNAME" ]] && echo "ESITO password: uguale al nome utente" || true
           sudo apt-get install -y -qq lftp >/dev/null
           mkdir /tmp/online
           lftp --env-password -u "$FTP_USERNAME" "$FTP_HOST" <<EOF
