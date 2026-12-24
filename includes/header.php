@@ -24,7 +24,9 @@ $nav_prefix = $page_base ? $page_base . '#' : '#';
         <ul class="nav__list">
           <li><a href="<?php echo $nav_prefix; ?>chi-siamo">Chi siamo</a></li>
           <li><a href="servizi.php">Servizi</a></li>
+          <?php if (require __DIR__ . '/../data/eventi.php'): ?>
           <li><a href="<?php echo $nav_prefix; ?>eventi">Eventi</a></li>
+          <?php endif; ?>
           <li><a href="<?php echo $nav_prefix; ?>orari">Orari</a></li>
           <li><a href="<?php echo $nav_prefix; ?>dove-siamo">Dove siamo</a></li>
           <li><a href="<?php echo $nav_prefix; ?>contatti">Contatti</a></li>

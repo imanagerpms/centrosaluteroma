@@ -1,4 +1,8 @@
-<?php $page_base = ''; ?>
+<?php
+$page_base = '';
+$eventi = require __DIR__ . '/data/eventi.php';
+$e = function ($testo) { return htmlspecialchars($testo, ENT_QUOTES, 'UTF-8'); };
+?>
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -106,42 +110,39 @@ Centro Salute Roma: competenza, metodo e attenzione reale alle persone.</p>
       </div>
     </section>
 
+    <?php if ($eventi): ?>
     <section class="section section--light" id="eventi" aria-labelledby="eventi-title">
       <div class="container">
         <h2 id="eventi-title" class="section__title">Eventi</h2>
         <p class="section__intro">Incontri e attività: resta aggiornato sui prossimi appuntamenti.</p>
         <div class="eventi-grid">
+          <?php foreach ($eventi as $ev): ?>
           <article class="event-card">
             <div class="event-card__media">
-              <img
-                src="img/events/ImmagineEdEsistenza.jfif"
-                width="800"
-                height="1131"
-                alt="Locandina: Immagine ed esistenza — 12 aprile, ore 11–13, a cura di Giorgio Crucitti e Andrea Littera. Libreria Eli, Viale Somalia 50/A."
-                loading="lazy"
-                decoding="async"
-              >
+              <img src="<?php echo $e($ev['locandina']); ?>" width="<?php echo (int) $ev['larghezza']; ?>" height="<?php echo (int) $ev['altezza']; ?>" alt="Locandina: <?php echo $e($ev['titolo'] . ', ' . $ev['data_testo'] . ', ' . $ev['luogo']); ?>" loading="lazy" decoding="async">
             </div>
             <div class="event-card__body">
-              <h3 class="event-card__title">Immagine ed esistenza</h3>
+              <h3 class="event-card__title"><?php echo $e($ev['titolo']); ?></h3>
               <p class="event-card__meta">
-                <time datetime="2026-04-12">12 aprile 2026</time>
-                · 11:00–13:00
-                · <span class="event-card__location">Libreria Eli, Viale Somalia 50/A, Roma</span>
+                <time datetime="<?php echo $e($ev['data']); ?>"><?php echo $e($ev['data_testo']); ?></time>
+                · <?php echo $e($ev['orario']); ?>
+                · <span class="event-card__location"><?php echo $e($ev['luogo']); ?></span>
               </p>
-              <p class="event-card__text">A cura di Giorgio Crucitti e Andrea Littera. Tecnica IMAGOTEA, meditazione attiva: scopri quali immagini guidano la tua esistenza e come orientarle a tuo vantaggio.</p>
-              <p class="event-card__details">Ingresso 15 € · prenotazione obbligatoria</p>
+              <p class="event-card__text"><?php echo $e($ev['testo']); ?></p>
+              <?php if (!empty($ev['dettagli'])): ?><p class="event-card__details"><?php echo $e($ev['dettagli']); ?></p><?php endif; ?>
               <p class="event-card__actions">
-                <a href="mailto:eventi@libreriaeli.it" class="btn btn--primary btn--sm">Prenota via email</a>
-                <a href="tel:+390686211712" class="btn btn--outline btn--sm">06 8621 1712</a>
+                <?php if (!empty($ev['email'])): ?><a href="mailto:<?php echo $e($ev['email']); ?>" class="btn btn--primary btn--sm">Prenota via email</a><?php endif; ?>
+                <?php if (!empty($ev['telefono'])): ?><a href="tel:+39<?php echo $e(str_replace(' ', '', $ev['telefono'])); ?>" class="btn btn--outline btn--sm"><?php echo $e($ev['telefono']); ?></a><?php endif; ?>
               </p>
             </div>
           </article>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>
+    <?php endif; ?>
 
-    <section class="section" id="orari" aria-labelledby="orari-title">
+    <section class="section<?php echo $eventi ? '' : ' section--light'; ?>" id="orari" aria-labelledby="orari-title">
       <div class="container">
         <h2 id="orari-title" class="section__title">Orari e informazioni</h2>
         <div class="orari-grid">
