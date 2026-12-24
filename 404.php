@@ -9,6 +9,13 @@ if (!isset($base_url)) $base_url = '';
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pagina non trovata | Centro Salute Roma</title>
   <link rel="stylesheet" href="<?php echo $base_url; ?>css/style.css">
+  <?php
+  $csr_ai_page = [
+    'title'       => 'Pagina non trovata | Centro Salute Roma',
+    'description' => 'La pagina richiesta non esiste sul sito Centro Salute Roma.',
+  ];
+  require __DIR__ . '/includes/head-ai.php';
+  ?>
 </head>
 <body>
 <?php include __DIR__ . '/includes/header.php'; ?>
@@ -17,7 +24,7 @@ if (!isset($base_url)) $base_url = '';
       <h1>Pagina non trovata</h1>
       <p>La pagina che cerchi non esiste o non è più disponibile.</p>
       <a href="<?php echo $base_url; ?>index.php" class="btn btn--primary">Torna alla home</a>
-      <a href="<?php echo $base_url; ?>branche.php" class="btn btn--outline">Vedi le branche</a>
+      <a href="<?php echo $base_url; ?>servizi.php" class="btn btn--outline">Vedi i servizi</a>
     </div>
   </main>
 <?php include __DIR__ . '/includes/footer.php'; ?>

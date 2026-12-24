@@ -132,8 +132,8 @@ $BRANCHE = [
     'doctors'     => [
       [
         'name'   => 'Dottore di riferimento',
-        'role'   => 'Referente area Biotekna',
-        'bio'    => 'Inserisci qui la presentazione del referente per l’area Biotekna e la medicina integrata.',
+        'role'   => 'Responsabile del servizio – area Biotekna',
+        'bio'    => 'Inserisci qui la presentazione del responsabile del servizio per l’area Biotekna e la medicina integrata.',
         'image'  => '',
         'vcard'  => '',
       ],
@@ -177,10 +177,115 @@ $BRANCHE = [
   'immunologia'        => ['slug' => 'immunologia',       'title' => 'Immunologia',          'active' => false, 'intro' => ''],
   'neurologia'         => ['slug' => 'neurologia',        'title' => 'Neurologia',           'active' => false, 'intro' => ''],
   'otorinolaringoiatria'=> ['slug' => 'otorinolaringoiatria','title' => 'Otorinolaringoiatria','active' => false, 'intro' => ''],
-  'ortopedia'          => ['slug' => 'ortopedia',         'title' => 'Ortopedia',            'active' => false, 'intro' => ''],
   'pneumologia'        => ['slug' => 'pneumologia',       'title' => 'Pneumologia',          'active' => false, 'intro' => ''],
-  'reumatologia'       => ['slug' => 'reumatologia',       'title' => 'Reumatologia',         'active' => false, 'intro' => ''],
-  'urologia'           => ['slug' => 'urologia',         'title' => 'Urologia',              'active' => false, 'intro' => ''],
+
+  'ortopedia' => [
+    'slug'        => 'ortopedia',
+    'title'       => 'Ortopedia e traumatologia',
+    'subtitle'    => 'Patologie dell’apparato muscolo-scheletrico e traumi',
+    'meta_desc'   => 'Ortopedia e traumatologia a Roma: visite, diagnosi e trattamento di articolazioni, ossa e muscoli. Prenota al Centro Salute Roma.',
+    'active'      => true,
+    'intro'       => 'Il servizio di ortopedia e traumatologia si occupa della valutazione e del trattamento di disturbi articolari, tendinei, muscolari e ossei, inclusi traumi acuti e conseguenze di infortuni.',
+    'doctors'     => [
+      [
+        'name'   => 'Dottore di riferimento',
+        'role'   => 'Ortopedico',
+        'bio'    => 'Inserisci qui la presentazione del responsabile del servizio di ortopedia e traumatologia.',
+        'image'  => '',
+        'vcard'  => '',
+      ],
+    ],
+    'description' => [
+      'Dalla prima visita alla definizione del piano terapeutico: controlli clinici, indicazioni per esami strumentali e coordinamento con fisioterapia e diagnostica in sede.',
+      'Affrontiamo lombalgie, cervicalgie, tendinopatie, artrosi, distorsioni, fratture in fase di controllo e altre patologie dell’apparato locomotore.',
+    ],
+    'methods'  => [],
+    'equipment' => [],
+    'media'     => [],
+    'cta_text'  => 'Prenota una visita',
+    'cta_url'   => 'https://www.miodottore.it/',
+  ],
+
+  'reumatologia' => [
+    'slug'        => 'reumatologia',
+    'title'       => 'Reumatologia',
+    'subtitle'    => 'Malattie reumatiche e infiammatorie',
+    'meta_desc'   => 'Reumatologia a Roma: artriti, artrosi, fibromialgia e patologie autoimmuni. Visite specialistiche al Centro Salute Roma.',
+    'active'      => true,
+    'intro'       => 'La reumatologia si occupa delle malattie che interessano articolazioni, muscoli, tendini e tessuti connettivi, con particolare attenzione alle forme infiammatorie e croniche.',
+    'doctors'     => [
+      [
+        'name'   => 'Dottore di riferimento',
+        'role'   => 'Reumatologo',
+        'bio'    => 'Inserisci qui la presentazione del responsabile del servizio di reumatologia.',
+        'image'  => '',
+        'vcard'  => '',
+      ],
+    ],
+    'description' => [
+      'Valutazione clinica, follow-up e gestione terapeutica personalizzata, in collaborazione con gli altri specialisti del centro quando necessario.',
+      'Il percorso include il monitoraggio nel tempo e l’integrazione con esami di laboratorio e diagnostica strumentale.',
+    ],
+    'methods'  => [],
+    'equipment' => [],
+    'media'     => [],
+    'cta_text'  => 'Prenota una visita',
+    'cta_url'   => 'https://www.miodottore.it/',
+  ],
+
+  'urologia' => [
+    'slug'        => 'urologia',
+    'title'       => 'Urologia',
+    'subtitle'    => 'Prevenzione, diagnosi e cura dell’apparato urogenitale',
+    'meta_desc'   => 'Urologia a Roma: visite urologiche per uomo e donna, disturbi urinari e prevenzione. Centro Salute Roma, prenota su MioDottore.',
+    'active'      => true,
+    'intro'       => 'Il servizio di urologia offre visite specialistiche per la valutazione e il trattamento delle patologie dell’apparato urinario e dell’apparato genitale maschile, con percorsi di prevenzione e follow-up.',
+    'doctors'     => [
+      [
+        'name'   => 'Dottore di riferimento',
+        'role'   => 'Urologo',
+        'bio'    => 'Inserisci qui la presentazione del responsabile del servizio di urologia.',
+        'image'  => '',
+        'vcard'  => '',
+      ],
+    ],
+    'description' => [
+      'Consulenza per disturbi minzionali, infezioni ricorrenti, calcolosi, ipertrofia prostatica, screening e altre condizioni urologiche.',
+      'In sede è possibile il coordinamento con esami strumentali come l’uroflussometria, disponibile nell’area diagnostica.',
+    ],
+    'methods'  => [],
+    'equipment' => [],
+    'media'     => [],
+    'cta_text'  => 'Prenota una visita',
+    'cta_url'   => 'https://www.miodottore.it/',
+  ],
+
+  'dermatologia' => [
+    'slug'        => 'dermatologia',
+    'title'       => 'Dermatologia',
+    'subtitle'    => 'Cute, capelli e unghie',
+    'meta_desc'   => 'Dermatologia a Roma: visite dermatologiche, nei, acne, eczema e patologie della cute. Prenota al Centro Salute Roma.',
+    'active'      => true,
+    'intro'       => 'La dermatologia si occupa della salute della cute e degli annessi (capelli e unghie), con visite per diagnosi, trattamento e prevenzione delle principali patologie dermatologiche.',
+    'doctors'     => [
+      [
+        'name'   => 'Dottore di riferimento',
+        'role'   => 'Dermatologo',
+        'bio'    => 'Inserisci qui la presentazione del responsabile del servizio di dermatologia.',
+        'image'  => '',
+        'vcard'  => '',
+      ],
+    ],
+    'description' => [
+      'Valutazione di lesioni cutanee, dermatiti, acne, psoriasi, infezioni fungine e altre condizioni, con indicazioni terapeutiche chiare e controlli programmati.',
+      'È possibile definire percorsi di follow-up e, quando indicato, il coordinamento con altre specialità del poliambulatorio.',
+    ],
+    'methods'  => [],
+    'equipment' => [],
+    'media'     => [],
+    'cta_text'  => 'Prenota una visita',
+    'cta_url'   => 'https://www.miodottore.it/',
+  ],
 
   // Prestazioni diagnostiche (possono essere una branca "Diagnostica" o voci in altre branche)
   'diagnostica' => [
@@ -220,8 +325,8 @@ function branche_attive($branche) {
   });
 }
 
-// Helper: normalizza una branca "minima" (solo slug, title, active, intro) per la scheda singola
-function branca_completa($b) {
+// Helper: normalizza un servizio "minimo" (solo slug, title, active, intro) per la scheda singola
+function servizio_completa($b) {
   $defaults = [
     'subtitle'    => '',
     'meta_desc'   => '',

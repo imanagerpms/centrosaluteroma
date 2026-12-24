@@ -10,6 +10,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <?php
+  require_once __DIR__ . '/includes/ai-discovery.php';
+  $csr_ai_page = [
+    'canonical'   => csr_site_url('privacy.php'),
+    'title'       => 'Privacy e Cookie Policy | Centro Salute Roma',
+    'description' => 'Privacy Policy e Cookie Policy - Centro Salute Roma',
+  ];
+  require __DIR__ . '/includes/head-ai.php';
+  ?>
   <style>
     .privacy-page { padding: calc(var(--header-height, 4rem) + 2rem) 0 4rem; }
     .privacy-page .container { max-width: 52rem; }

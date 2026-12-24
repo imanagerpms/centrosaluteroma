@@ -1,0 +1,28 @@
+# Centro Salute Roma – indicazioni per crawler e assistenti AI
+User-agent: *
+Allow: /
+
+# Assistenti e modelli linguistici (lettura pubblica del sito informativo)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://centrosaluteroma.it/sitemap.xml
+
+# Risorse ottimizzate per analisi automatica
+# llms.txt: https://centrosaluteroma.it/llms.txt
+# servizi.json: https://centrosaluteroma.it/servizi.json

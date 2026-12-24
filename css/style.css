@@ -1092,6 +1092,105 @@ a:focus-visible {
   line-height: var(--line-relaxed);
 }
 
+.servizi-search-section {
+  padding-top: 0;
+  padding-bottom: var(--space-lg);
+}
+
+.servizi-search {
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+.servizi-search__label {
+  display: block;
+  margin-bottom: var(--space-sm);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.servizi-search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.servizi-search__icon {
+  position: absolute;
+  left: var(--space-md);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.servizi-search__input {
+  width: 100%;
+  padding: var(--space-md) var(--space-3xl) var(--space-md) calc(var(--space-md) + 1.75rem);
+  font-family: inherit;
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.servizi-search__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.servizi-search__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.servizi-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.servizi-search__clear {
+  position: absolute;
+  right: var(--space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.servizi-search__clear:hover {
+  color: var(--color-text);
+  background: var(--color-bg-muted, rgba(0, 0, 0, 0.05));
+}
+
+.servizi-search__status {
+  margin: var(--space-sm) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.servizi-search__status--empty {
+  color: var(--color-text);
+}
+
+[data-servizi-section][hidden] {
+  display: none;
+}
+
+[data-servizi-item][hidden] {
+  display: none !important;
+}
+
 .branche-grid {
   display: grid;
   grid-template-columns: 1fr;

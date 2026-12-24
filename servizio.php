@@ -11,7 +11,7 @@ if ($slug === '' || !isset($BRANCHE[$slug])) {
 }
 
 $raw   = $BRANCHE[$slug];
-$b     = branca_completa($raw);
+$b     = servizio_completa($raw);
 $active = !empty($raw['active']) && !empty($raw['intro']);
 
 if (!$active) {
@@ -20,9 +20,14 @@ if (!$active) {
   exit;
 }
 
+// Non mostra le schede professionista ancora da compilare ("Inserisci qui ...").
+$b['doctors'] = array_filter($b['doctors'], function ($doc) {
+  return !empty($doc['name']) && $doc['name'] !== 'Dottore di riferimento';
+});
+
 $page_title   = $b['title'] . ' | Centro Salute Roma';
 $meta_desc    = !empty($b['meta_desc']) ? $b['meta_desc'] : strip_tags($b['intro']);
-$canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . '/branca.php?b=' . rawurlencode($slug);
+$canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . '/servizio.php?b=' . rawurlencode($slug);
 ?>
 <!DOCTYPE html>
 <html lang="it">
@@ -36,6 +41,23 @@ $canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo $base_url; ?>css/style.css">
+  <?php
+  require_once __DIR__ . '/includes/ai-discovery.php';
+  $csr_ai_page = [
+    'canonical'    => $canonical,
+    'title'        => $page_title,
+    'description'  => $meta_desc,
+    'schema_type'  => 'MedicalWebPage',
+    'service'      => $b,
+    'service_slug' => $slug,
+    'breadcrumb'   => [
+      ['name' => 'Home', 'url' => csr_site_url('index.php')],
+      ['name' => 'Servizi', 'url' => csr_site_url('servizi.php')],
+      ['name' => $b['title']],
+    ],
+  ];
+  require __DIR__ . '/includes/head-ai.php';
+  ?>
 </head>
 <body>
 <?php include __DIR__ . '/includes/header.php'; ?>
@@ -43,7 +65,7 @@ $canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . 
   <main id="main" class="branca-page">
     <section class="branca-hero">
       <div class="container">
-        <p class="branca-hero__breadcrumb"><a href="<?php echo $base_url; ?>index.php">Home</a> · <a href="<?php echo $base_url; ?>branche.php">Branche</a> · <span><?php echo htmlspecialchars($b['title']); ?></span></p>
+        <p class="branca-hero__breadcrumb"><a href="<?php echo $base_url; ?>index.php">Home</a> · <a href="<?php echo $base_url; ?>servizi.php">Servizi</a> · <span><?php echo htmlspecialchars($b['title']); ?></span></p>
         <h1 class="branca-hero__title"><?php echo htmlspecialchars($b['title']); ?></h1>
         <?php if (!empty($b['subtitle'])): ?>
           <p class="branca-hero__subtitle"><?php echo htmlspecialchars($b['subtitle']); ?></p>
@@ -60,9 +82,9 @@ $canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . 
     </section>
 
     <?php if (!empty($b['doctors'])): ?>
-    <section class="section" id="referente">
+    <section class="section" id="responsabile">
       <div class="container">
-        <h2 class="section__title">Referente di branca</h2>
+        <h2 class="section__title">Responsabile del servizio</h2>
         <div class="branca-doctors">
           <?php foreach ($b['doctors'] as $doc): ?>
           <article class="branca-doctor">
@@ -164,6 +186,5 @@ $canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . 
   </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
-  <script src="<?php echo $base_url; ?>js/script.js"></script>
 </body>
 </html>

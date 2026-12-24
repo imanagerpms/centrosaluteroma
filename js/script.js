@@ -129,6 +129,79 @@
     }
   })();
 
+  // Filtro ricerca pagina servizi
+  (function () {
+    var root = document.querySelector('[data-servizi-filter]');
+    if (!root) return;
+
+    var input = root.querySelector('.servizi-search__input');
+    var clearBtn = root.querySelector('.servizi-search__clear');
+    var status = root.querySelector('[data-servizi-status]');
+    var items = root.querySelectorAll('[data-servizi-item]');
+    var sections = root.querySelectorAll('[data-servizi-section]');
+    if (!input) return;
+
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function filter() {
+      var query = normalize(input.value.trim());
+      var visible = 0;
+
+      items.forEach(function (item) {
+        var haystack = normalize(item.getAttribute('data-search') || item.textContent);
+        var show = !query || haystack.indexOf(query) !== -1;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      sections.forEach(function (section) {
+        var sectionItems = section.querySelectorAll('[data-servizi-item]');
+        var anyVisible = false;
+        sectionItems.forEach(function (item) {
+          if (!item.hidden) anyVisible = true;
+        });
+        section.hidden = query.length > 0 && !anyVisible;
+      });
+
+      if (clearBtn) {
+        clearBtn.hidden = input.value.length === 0;
+      }
+
+      if (!status) return;
+      if (!query) {
+        status.hidden = true;
+        status.textContent = '';
+        status.classList.remove('servizi-search__status--empty');
+        return;
+      }
+      status.hidden = false;
+      if (visible === 0) {
+        status.textContent = 'Nessun servizio trovato. Prova con un altro termine.';
+        status.classList.add('servizi-search__status--empty');
+      } else {
+        status.textContent = visible === 1
+          ? '1 servizio trovato'
+          : visible + ' servizi trovati';
+        status.classList.remove('servizi-search__status--empty');
+      }
+    }
+
+    input.addEventListener('input', filter);
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        input.focus();
+        filter();
+      });
+    }
+    filter();
+  })();
+
   // Cookie banner: show if consent not yet given
   (function () {
     var COOKIE_CONSENT_KEY = 'centrosaluteroma_cookie_consent';

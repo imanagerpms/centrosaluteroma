@@ -6,7 +6,7 @@ require __DIR__ . '/data/branche-data.php';
 $attive = branche_attive($BRANCHE);
 $tutte  = $BRANCHE;
 
-$page_title = 'Le nostre branche e specialità';
+$page_title = 'I nostri servizi';
 $meta_desc  = 'Centro Salute Roma: fisioterapia, osteopatia, chirurgia estetica, Biotekna e tutte le specialità. Scopri servizi, specialisti e prenota online.';
 ?>
 <!DOCTYPE html>
@@ -21,31 +21,67 @@ $meta_desc  = 'Centro Salute Roma: fisioterapia, osteopatia, chirurgia estetica,
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo $base_url; ?>css/style.css">
+  <?php
+  require_once __DIR__ . '/includes/ai-discovery.php';
+  $csr_ai_page = [
+    'canonical'   => csr_site_url('servizi.php'),
+    'title'       => $page_title . ' | Centro Salute Roma',
+    'description' => $meta_desc,
+  ];
+  require __DIR__ . '/includes/head-ai.php';
+  ?>
 </head>
 <body>
 <?php include __DIR__ . '/includes/header.php'; ?>
 
-  <main id="main" class="branche-page">
+  <main id="main" class="branche-page" data-servizi-filter>
     <section class="section section--hero-sub">
       <div class="container">
-        <h1 class="section__title section__title--large">Le nostre branche e specialità</h1>
+        <h1 class="section__title section__title--large">I nostri servizi</h1>
         <p class="branche-page__intro">Dal recupero fisioterapico alla diagnostica avanzata Biotekna, dalla medicina specialistica alla chirurgia estetica: scopri le aree del centro e prenota la tua visita.</p>
       </div>
     </section>
 
-    <section class="section section--light">
+    <section class="section servizi-search-section" aria-labelledby="servizi-search-label">
       <div class="container">
-        <h2 id="branche-attive" class="section__title">Aree con approfondimento</h2>
+        <div class="servizi-search">
+          <label id="servizi-search-label" for="servizi-search-input" class="servizi-search__label">Cerca un servizio</label>
+          <div class="servizi-search__field">
+            <svg class="servizi-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="servizi-search-input"
+              class="servizi-search__input"
+              placeholder="Es. fisioterapia, cardiologia, ecografia…"
+              autocomplete="off"
+              enterkeyhint="search"
+            >
+            <button type="button" class="servizi-search__clear" hidden aria-label="Cancella ricerca">×</button>
+          </div>
+          <p class="servizi-search__status" data-servizi-status hidden aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light" data-servizi-section>
+      <div class="container">
+        <h2 id="servizi-attivi" class="section__title">Aree con approfondimento</h2>
         <div class="branche-grid">
-          <?php foreach ($attive as $slug => $b): $b = branca_completa($b); ?>
-          <article class="branche-card">
+          <?php foreach ($attive as $slug => $b):
+            $b = servizio_completa($b);
+            $search = mb_strtolower(trim(($b['title'] ?? '') . ' ' . ($b['subtitle'] ?? '') . ' ' . ($b['intro'] ?? '') . ' ' . $slug));
+          ?>
+          <article class="branche-card" data-servizi-item data-search="<?php echo htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>">
             <div class="branche-card__content">
-              <h3 class="branche-card__title"><a href="<?php echo $base_url; ?>branca.php?b=<?php echo rawurlencode($slug); ?>"><?php echo htmlspecialchars($b['title']); ?></a></h3>
+              <h3 class="branche-card__title"><a href="<?php echo $base_url; ?>servizio.php?b=<?php echo rawurlencode($slug); ?>"><?php echo htmlspecialchars($b['title']); ?></a></h3>
               <?php if (!empty($b['subtitle'])): ?>
                 <p class="branche-card__subtitle"><?php echo htmlspecialchars($b['subtitle']); ?></p>
               <?php endif; ?>
               <p class="branche-card__text"><?php echo htmlspecialchars($b['intro']); ?></p>
-              <a href="<?php echo $base_url; ?>branca.php?b=<?php echo rawurlencode($slug); ?>" class="btn btn--primary btn--sm">Scopri e prenota</a>
+              <a href="<?php echo $base_url; ?>servizio.php?b=<?php echo rawurlencode($slug); ?>" class="btn btn--primary btn--sm">Scopri e prenota</a>
             </div>
           </article>
           <?php endforeach; ?>
@@ -53,7 +89,7 @@ $meta_desc  = 'Centro Salute Roma: fisioterapia, osteopatia, chirurgia estetica,
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-servizi-section>
       <div class="container">
         <h2 id="tutte-le-specialita" class="section__title">Tutte le specialità</h2>
         <p class="branche-page__intro">Elenco completo delle specialità mediche e delle prestazioni disponibili o in arrivo al centro.</p>
@@ -61,10 +97,11 @@ $meta_desc  = 'Centro Salute Roma: fisioterapia, osteopatia, chirurgia estetica,
           <?php foreach ($tutte as $slug => $b):
             $full = isset($b['active']) && $b['active'] && !empty($b['intro']);
             $name = $b['title'] ?? $slug;
+            $search = mb_strtolower(trim($name . ' ' . ($b['subtitle'] ?? '') . ' ' . ($b['intro'] ?? '') . ' ' . $slug . ($full ? '' : ' prossimamente')));
           ?>
-          <li class="branche-list__item">
+          <li class="branche-list__item" data-servizi-item data-search="<?php echo htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>">
             <?php if ($full): ?>
-              <a href="<?php echo $base_url; ?>branca.php?b=<?php echo rawurlencode($slug); ?>"><?php echo htmlspecialchars($name); ?></a>
+              <a href="<?php echo $base_url; ?>servizio.php?b=<?php echo rawurlencode($slug); ?>"><?php echo htmlspecialchars($name); ?></a>
             <?php else: ?>
               <span><?php echo htmlspecialchars($name); ?></span>
               <span class="badge badge--muted">Prossimamente</span>
@@ -85,6 +122,5 @@ $meta_desc  = 'Centro Salute Roma: fisioterapia, osteopatia, chirurgia estetica,
   </main>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>
-  <script src="<?php echo $base_url; ?>js/script.js"></script>
 </body>
 </html>

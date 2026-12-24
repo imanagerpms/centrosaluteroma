@@ -2,8 +2,8 @@
 /**
  * Header riutilizzabile - Centro Salute Roma
  * Prima di includere, opzionalmente imposta:
- *   $page_base = ''        per la home (link nav: #chi-siamo, #servizi, ...)
- *   $page_base = 'index.php'  per le altre pagine (link nav: index.php#chi-siamo, ...)
+ *   $page_base = ''        per la home (link nav: #chi-siamo, servizi.php, ...)
+ *   $page_base = 'index.php'  per le altre pagine (link nav: index.php#chi-siamo, servizi.php, ...)
  */
 if (!isset($page_base)) {
   $page_base = 'index.php';
@@ -23,9 +23,8 @@ $nav_prefix = $page_base ? $page_base . '#' : '#';
       <nav id="nav-menu" class="nav" aria-label="Menu principale">
         <ul class="nav__list">
           <li><a href="<?php echo $nav_prefix; ?>chi-siamo">Chi siamo</a></li>
-          <li><a href="<?php echo $nav_prefix; ?>servizi">Servizi</a></li>
+          <li><a href="servizi.php">Servizi</a></li>
           <li><a href="<?php echo $nav_prefix; ?>eventi">Eventi</a></li>
-          <li><a href="branche.php">Branche</a></li>
           <li><a href="<?php echo $nav_prefix; ?>orari">Orari</a></li>
           <li><a href="<?php echo $nav_prefix; ?>dove-siamo">Dove siamo</a></li>
           <li><a href="<?php echo $nav_prefix; ?>contatti">Contatti</a></li>
