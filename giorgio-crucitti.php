@@ -104,7 +104,7 @@ function crucitti_video($v, $classe = '') {
           </p>
         </div>
         <?php if ($foto): ?>
-          <img class="gc-hero__foto" src="<?php echo $foto; ?>" alt="Il dott. Giorgio Crucitti">
+          <img class="gc-hero__foto" src="<?php echo $foto; ?>" width="390" height="355" alt="Il dott. Giorgio Crucitti">
         <?php endif; ?>
       </div>
     </section>

@@ -110,11 +110,28 @@
 }
 
 .gc-hero__foto {
+  display: block;
   width: 100%;
-  max-width: 24rem;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+  max-width: 24.375rem;
+  height: auto;
   border-radius: var(--radius-xl);
+}
+
+/* Con la foto il tracciato scorre in basso */
+.gc-hero--foto {
+  padding-top: calc(var(--header-height) + 1.5rem);
+  padding-bottom: 9rem;
+}
+
+.gc-hero--foto .gc-hero__trace {
+  top: auto;
+  bottom: 1.25rem;
+}
+
+.gc-hero--foto .gc-hero__inner {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.75rem;
 }
 
 @media (min-width: 900px) {
@@ -123,18 +140,24 @@
   }
 
   .gc-hero--foto .gc-hero__trace {
-    display: none;
+    top: auto;
+    width: 100%;
+    height: 9rem;
+  }
+
+  .gc-hero--foto {
+    padding-bottom: 12rem;
   }
 
   .gc-hero--foto .gc-hero__inner {
     display: grid;
-    grid-template-columns: 1fr minmax(0, 24rem);
+    grid-template-columns: 1fr minmax(0, 24.375rem);
     align-items: end;
     gap: 3rem;
   }
 
   .gc-hero--foto .gc-hero__name {
-    font-size: clamp(4rem, 9.5vw, 8.5rem);
+    font-size: clamp(4rem, 10vw, 9rem);
   }
 }
 

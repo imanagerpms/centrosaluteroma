@@ -135,7 +135,7 @@ $BRANCHE = [
         'role'   => 'Direttore sanitario, medico di riferimento per l’area Biotekna',
         'bio'    => 'Chirurgo toracico di formazione, si occupa di medicina funzionale, medicina ambientale e terapia neurale. Insegna Medicina Funzionale e Ambientale per AIMF Health.',
         'url'    => 'giorgio-crucitti.php',
-        'image'  => '',
+        'image'  => 'img/team/giorgio-crucitti-volto.jpg',
         'vcard'  => '',
       ],
     ],
