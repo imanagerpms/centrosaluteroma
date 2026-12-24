@@ -131,9 +131,10 @@ $BRANCHE = [
     'intro'       => 'Biotekna rappresenta l’area innovativa del centro: diagnostica e strumenti all’avanguardia per la valutazione della composizione corporea, dello stress, della funzione cerebrale e dell’equilibrio elettrolitico, in un’ottica di medicina integrata.',
     'doctors'     => [
       [
-        'name'   => 'Dottore di riferimento',
-        'role'   => 'Responsabile del servizio – area Biotekna',
-        'bio'    => 'Inserisci qui la presentazione del responsabile del servizio per l’area Biotekna e la medicina integrata.',
+        'name'   => 'Dott. Giorgio Crucitti',
+        'role'   => 'Direttore sanitario, medico di riferimento per l’area Biotekna',
+        'bio'    => 'Chirurgo toracico di formazione, si occupa di medicina funzionale, medicina ambientale e terapia neurale. Insegna Medicina Funzionale e Ambientale per AIMF Health.',
+        'url'    => 'giorgio-crucitti.php',
         'image'  => '',
         'vcard'  => '',
       ],

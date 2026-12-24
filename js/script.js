@@ -232,7 +232,7 @@
   })();
 })();
 
-/* Interviste: il lettore YouTube si carica solo al clic; senza JS il link apre YouTube */
+/* Video: il lettore YouTube si carica solo al clic; senza JS il link apre YouTube */
 (function () {
   document.querySelectorAll('[data-youtube]').forEach(function (link) {
     link.addEventListener('click', function (e) {

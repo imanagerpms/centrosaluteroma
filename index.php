@@ -57,6 +57,14 @@ Lavoriamo in équipe quando serve, così ogni specialista contribuisce al percor
 Siamo a Roma e lavoriamo ogni giorno per rendere la salute più accessibile e più comprensibile.
 Centro Salute Roma: competenza, metodo e attenzione reale alle persone.
         </div>
+        <div class="direttore">
+          <div>
+            <p class="direttore__role">Direttore sanitario</p>
+            <h3 class="direttore__name">Dott. Giorgio Crucitti</h3>
+            <p class="direttore__text">Chirurgo toracico di formazione, docente di medicina funzionale e ambientale. Scopri la sua storia e le sue interviste.</p>
+          </div>
+          <a href="giorgio-crucitti.php" class="btn btn--white">Conosci il dott. Crucitti</a>
+        </div>
       </div>
     </section>
 
