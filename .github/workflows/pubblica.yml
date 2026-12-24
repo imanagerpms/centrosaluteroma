@@ -65,15 +65,38 @@ jobs:
           fi
           sudo apt-get install -y -qq lftp >/dev/null
           # Solo connessione cifrata; non cancella mai file dal server.
-          lftp --env-password -u "$FTP_USERNAME" "$FTP_HOST" <<EOF
+          # TLS 1.2: con TLS 1.3 lftp chiude il canale troppo presto e Aruba
+          # tronca a 16 KB i file più grandi senza segnalare errori.
+          cat > /tmp/opzioni <<EOF
           set cmd:fail-exit yes
           set ftp:ssl-force yes
           set ftp:ssl-protect-data yes
           set ssl:verify-certificate yes
+          set ssl:priority "NORMAL:-VERS-TLS1.3"
           set net:max-retries 2
           set net:timeout 30
           cd /$SITE_DIR
+          EOF
+          ftp() { { cat /tmp/opzioni; cat; } | lftp --env-password -u "$FTP_USERNAME" "$FTP_HOST"; }
+
+          ftp <<EOF
           mirror -R --verbose $DRY_RUN --no-perms -X .git/ -X .github/ -X .gitignore -X DEPLOY.md -X video/ -X img/ . .
           mirror -R --verbose $DRY_RUN --no-perms --ignore-time video video
           mirror -R --verbose $DRY_RUN --no-perms --ignore-time img img
           EOF
+          [ -z "$DRY_RUN" ] || exit 0
+
+          # Riscarica ogni file e lo confronta; quelli diversi vengono ricaricati.
+          git ls-files | grep -vE '^(\.github/|\.gitignore$|DEPLOY\.md$)' > /tmp/elenco
+          for giro in 1 2 3; do
+            rm -rf /tmp/verifica; mkdir /tmp/verifica
+            ftp <<EOF
+          mirror -P 4 -X .git/ -X old/ . /tmp/verifica
+          EOF
+            : > /tmp/diversi
+            while IFS= read -r f; do cmp -s "$f" "/tmp/verifica/$f" || echo "$f" >> /tmp/diversi; done < /tmp/elenco
+            if [ ! -s /tmp/diversi ]; then echo "Verifica riuscita: $(wc -l < /tmp/elenco) file identici online"; exit 0; fi
+            echo "File diversi online (giro $giro):"; cat /tmp/diversi
+            while IFS= read -r f; do echo "put -O \"$(dirname "$f")\" \"$f\""; done < /tmp/diversi | ftp
+          done
+          echo "::error::Alcuni file online non coincidono con GitHub"; exit 1
