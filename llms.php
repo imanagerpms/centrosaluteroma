@@ -24,6 +24,7 @@ echo '- Questo file: ' . csr_site_url($c['ai_resources']['llms']) . "\n\n";
 echo "## Pagine principali\n\n";
 echo '- [Home](' . csr_site_url('index.php') . '): presentazione del poliambulatorio, orari, mappa, contatti' . "\n";
 echo '- [Servizi](' . csr_site_url('servizi.php') . '): elenco completo delle specialità con ricerca' . "\n";
+echo '- [Interviste](' . csr_site_url('interviste.php') . '): interviste video del dott. Giorgio Crucitti' . "\n";
 echo '- [Privacy](' . csr_site_url('privacy.php') . '): privacy e cookie policy' . "\n\n";
 
 echo "## Prenotazioni\n\n";

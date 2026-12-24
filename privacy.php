@@ -118,7 +118,7 @@
       <h2>Tipologie di cookie utilizzati</h2>
       <ul>
         <li><strong>Cookie tecnici / strettamente necessari:</strong> indispensabili per la navigazione e per l’uso delle funzionalità del sito (es. gestione del consenso ai cookie, preferenze di visualizzazione). Non richiedono consenso.</li>
-        <li><strong>Cookie di terze parti:</strong> il sito può includere contenuti esterni (es. mappe Google Maps, font Google Fonts) che potrebbero impostare cookie propri. Per le modalità di gestione e disattivazione si rimanda alle informative delle rispettive terze parti (es. Google).</li>
+        <li><strong>Cookie di terze parti:</strong> il sito può includere contenuti esterni (es. mappe Google Maps, font Google Fonts, video YouTube caricati solo quando si preme play) che potrebbero impostare cookie propri. Per le modalità di gestione e disattivazione si rimanda alle informative delle rispettive terze parti (es. Google).</li>
       </ul>
       <p>Il sito non utilizza cookie di profilazione per finalità pubblicitarie.</p>
 
