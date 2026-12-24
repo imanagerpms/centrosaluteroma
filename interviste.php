@@ -35,7 +35,7 @@ $meta_desc  = 'Le interviste video del dott. Giorgio Crucitti pubblicate da Cent
     <section class="section section--hero-sub">
       <div class="container">
         <h1 class="section__title section__title--large">Interviste</h1>
-        <p class="branche-page__intro">Le interviste video del dott. Giorgio Crucitti.</p>
+        <p class="branche-page__intro intervista-intro">Le interviste video del dott. Giorgio Crucitti.</p>
       </div>
     </section>
 

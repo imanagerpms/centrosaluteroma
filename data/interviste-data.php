@@ -11,9 +11,9 @@
 return [
   [
     'youtube'     => 'PEDTI3Js_TE',
-    'titolo'      => 'Intervista al dott. Giorgio Crucitti',
+    'titolo'      => 'Emozioni, Consapevolezza e Salute con il dottor Giorgio Crucitti',
     'ospite'      => 'Dott. Giorgio Crucitti',
     'data'        => '',
-    'descrizione' => '',
+    'descrizione' => 'Intervista di Stilnovo TV, 38 minuti.',
   ],
 ];

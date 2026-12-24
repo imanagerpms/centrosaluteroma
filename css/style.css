@@ -1543,3 +1543,7 @@ a:focus-visible {
     white-space: nowrap;
   }
 }
+
+.intervista-intro {
+  text-align: center;
+}
