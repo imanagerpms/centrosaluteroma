@@ -1465,3 +1465,52 @@ a:focus-visible {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
+
+/* Menu su tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav__list {
+    gap: var(--space-sm);
+  }
+
+  .nav__list a {
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+
+  .logo {
+    font-size: var(--text-base);
+    white-space: nowrap;
+  }
+}
+
+/* Direttore sanitario (home) */
+.direttore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  background: #07302f;
+  color: var(--color-white);
+}
+
+.direttore__role {
+  margin: 0;
+  color: #5eead4;
+  font-weight: 600;
+}
+
+.direttore__name {
+  margin: var(--space-xs) 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: var(--line-tight);
+}
+
+.direttore__text {
+  max-width: 48ch;
+  margin: 0;
+}

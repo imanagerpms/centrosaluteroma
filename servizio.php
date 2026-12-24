@@ -84,7 +84,7 @@ $canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . 
     <?php if (!empty($b['doctors'])): ?>
     <section class="section" id="responsabile">
       <div class="container">
-        <h2 class="section__title">Responsabile del servizio</h2>
+        <h2 class="section__title">Professionista di riferimento</h2>
         <div class="branca-doctors">
           <?php foreach ($b['doctors'] as $doc): ?>
           <article class="branca-doctor">
@@ -98,6 +98,9 @@ $canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . 
               <p class="branca-doctor__role"><?php echo htmlspecialchars($doc['role']); ?></p>
               <?php if (!empty($doc['bio'])): ?>
                 <p class="branca-doctor__bio"><?php echo nl2br(htmlspecialchars($doc['bio'])); ?></p>
+              <?php endif; ?>
+              <?php if (!empty($doc['url'])): ?>
+                <p><a href="<?php echo htmlspecialchars($doc['url']); ?>" class="btn btn--primary btn--sm">Biografia, interviste e video</a></p>
               <?php endif; ?>
               <?php if (!empty($doc['vcard'])): ?>
                 <a href="<?php echo htmlspecialchars($doc['vcard']); ?>" class="link" download>Scarica contatto vCard</a>

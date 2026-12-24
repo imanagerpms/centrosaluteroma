@@ -1,0 +1,461 @@
+/* Pagina del dott. Giorgio Crucitti */
+.gc {
+  --gc-ink: #07302f;
+  --gc-ink-2: #0c4442;
+  --gc-line: #5eead4;
+  --gc-warm: #ff9d7a;
+}
+
+.gc-h2 {
+  max-width: 18ch;
+  margin: 0 0 var(--space-xl);
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Apertura */
+.gc-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(92vh, 56rem);
+  padding: calc(var(--header-height) + 10rem) 0 4rem;
+  overflow: hidden;
+  background: var(--gc-ink);
+  color: #fff;
+}
+
+.gc-hero__inner {
+  position: relative;
+  width: 100%;
+}
+
+.gc-hero__role {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  color: var(--gc-line);
+}
+
+.gc-hero__name {
+  margin: 0;
+  font-size: clamp(3.6rem, 15vw, 11rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+}
+
+.gc-hero__name span {
+  display: block;
+}
+
+.gc-hero__lead {
+  max-width: 34ch;
+  margin: 2rem 0 0;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.gc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin: 2rem 0 0;
+}
+
+.gc-hero__tel {
+  padding: 0.6rem 0;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--gc-line);
+}
+
+.gc-hero__trace {
+  position: absolute;
+  top: calc(var(--header-height) + 1.5rem);
+  left: 0;
+  width: 100%;
+  height: 7rem;
+}
+
+@media (min-width: 900px) {
+  .gc-hero__trace {
+    top: 22%;
+    right: 0;
+    left: auto;
+    width: 42%;
+    height: 20rem;
+  }
+}
+
+.gc-hero__trace path {
+  fill: none;
+  stroke: var(--gc-warm);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: gc-trace 3.2s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+
+@keyframes gc-trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.gc-hero__foto {
+  display: block;
+  width: 100%;
+  max-width: 24.375rem;
+  height: auto;
+  border-radius: var(--radius-xl);
+}
+
+/* Con la foto il tracciato scorre in basso */
+.gc-hero--foto {
+  padding-top: calc(var(--header-height) + 1.5rem);
+  padding-bottom: 9rem;
+}
+
+.gc-hero--foto .gc-hero__trace {
+  top: auto;
+  bottom: 1.25rem;
+}
+
+.gc-hero--foto .gc-hero__inner {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .gc-hero {
+    padding-top: calc(var(--header-height) + 3rem);
+  }
+
+  .gc-hero--foto .gc-hero__trace {
+    top: auto;
+    width: 100%;
+    height: 9rem;
+  }
+
+  .gc-hero--foto {
+    padding-bottom: 12rem;
+  }
+
+  .gc-hero--foto .gc-hero__inner {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 24.375rem);
+    align-items: end;
+    gap: 3rem;
+  }
+
+  .gc-hero--foto .gc-hero__name {
+    font-size: clamp(4rem, 10vw, 9rem);
+  }
+}
+
+.gc-hero a:focus-visible,
+.gc-videos a:focus-visible {
+  outline: 3px solid var(--gc-warm);
+  outline-offset: 3px;
+}
+
+/* Storia */
+.gc-story__text p {
+  max-width: 60ch;
+  margin: 0 0 1.25em;
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+
+.gc-story__text p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 900px) {
+  .gc-story {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 4rem;
+  }
+}
+
+/* Percorso */
+.gc-path {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gc-path li {
+  position: relative;
+  padding: 0 0 2.5rem 2.25rem;
+}
+
+.gc-path li::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  bottom: -0.75rem;
+  left: 0.4375rem;
+  width: 2px;
+  background: var(--color-primary);
+}
+
+.gc-path li::after {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  left: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+}
+
+.gc-path li:last-child {
+  padding-bottom: 0;
+}
+
+.gc-path li:last-child::before {
+  display: none;
+}
+
+.gc-path .is-now::after {
+  border-color: var(--gc-warm);
+  background: var(--gc-warm);
+}
+
+.gc-path__when {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-primary-dark);
+}
+
+.gc-path h3 {
+  margin: 0.25rem 0;
+  font-size: var(--text-xl);
+  line-height: 1.3;
+}
+
+.gc-path p {
+  max-width: 60ch;
+  margin: 0;
+  line-height: 1.65;
+  color: #475569;
+}
+
+@media (min-width: 768px) {
+  .gc-path li > div {
+    padding-top: 0.2rem;
+  }
+
+  .gc-path li {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Ambiti */
+.gc-fields {
+  margin: 0;
+}
+
+.gc-fields > div {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.gc-fields dt {
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-primary-dark);
+}
+
+.gc-fields dd {
+  max-width: 56ch;
+  margin: 0.5rem 0 0;
+  line-height: 1.65;
+}
+
+@media (min-width: 768px) {
+  .gc-fields > div {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 2rem;
+    align-items: baseline;
+  }
+
+  .gc-fields dd {
+    margin: 0;
+  }
+}
+
+/* Video */
+.gc-videos {
+  padding: 5rem 0;
+  background: var(--gc-ink);
+  color: #fff;
+  scroll-margin-top: var(--header-height);
+}
+
+.gc-videos__group {
+  margin: 3.5rem 0 1.25rem;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--gc-line);
+}
+
+.gc-h2 + .gc-videos__group {
+  margin-top: 0;
+}
+
+.gc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2.25rem 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .gc-grid--interviste {
+    grid-template-columns: 1.7fr 1fr;
+    align-items: end;
+  }
+}
+
+.gc-video__frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--gc-ink-2);
+}
+
+.gc-video__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gc-video__play {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  color: #fff;
+}
+
+.gc-videos .gc-video__play:focus-visible {
+  outline-offset: -5px;
+}
+
+.gc-video__trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gc-video__trace path {
+  fill: none;
+  stroke: var(--gc-line);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  opacity: 0.45;
+  transition: opacity var(--duration-normal), stroke var(--duration-normal);
+}
+
+.gc-video__play:hover .gc-video__trace path {
+  stroke: var(--gc-warm);
+  opacity: 1;
+}
+
+.gc-video__icon {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+.gc-video--main .gc-video__icon {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.gc-video__icon circle {
+  fill: #fff;
+}
+
+.gc-video__icon path {
+  fill: var(--gc-ink);
+}
+
+.gc-video__time {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--gc-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.gc-video__title {
+  margin: 0.9rem 0 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.gc-video--main .gc-video__title {
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.gc-video__text {
+  max-width: 50ch;
+  margin: 0.4rem 0 0;
+  line-height: 1.55;
+}
+
+.gc-video__source {
+  margin: 0.35rem 0 0;
+  font-size: var(--text-sm);
+  color: #a7cfca;
+}
+
+.gc-videos__note {
+  max-width: 65ch;
+  margin: 3.5rem 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: #a7cfca;
+}
+
+.gc-videos__note a {
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gc-hero__trace path {
+    animation: none;
+  }
+}
