@@ -1,0 +1,60 @@
+name: Pubblica su Aruba
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: Mostra solo cosa verrebbe caricato, senza caricare nulla
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pubblica-aruba
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_HOST: ftp.centrosaluteroma.it
+      SITE_DIR: www.centrosaluteroma.it
+      FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      DRY_RUN: ${{ inputs.prova && '--dry-run' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controllo sintassi PHP
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Verifica connessione cifrata
+        run: |
+          timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" \
+            -servername "$FTP_HOST" </dev/null 2>&1 \
+            | grep -E '^(subject|issuer)|Verif|Protocol|DNS:' || echo "::warning::FTPS non disponibile"
+
+      - name: Caricamento
+        run: |
+          if [ -z "$FTP_USERNAME" ] || [ -z "$LFTP_PASSWORD" ]; then
+            echo "::notice::Credenziali FTP non ancora impostate: nessun file caricato."
+            exit 0
+          fi
+          sudo apt-get install -y -qq lftp >/dev/null
+          # Solo connessione cifrata; non cancella mai file dal server.
+          lftp --env-password -u "$FTP_USERNAME" "$FTP_HOST" <<EOF
+          set cmd:fail-exit yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate yes
+          set net:max-retries 2
+          set net:timeout 30
+          cd /$SITE_DIR
+          mirror -R --verbose $DRY_RUN --no-perms -X .git/ -X .github/ -X .gitignore -X DEPLOY.md -X video/ -X img/ . .
+          mirror -R --verbose $DRY_RUN --no-perms --ignore-time video video
+          mirror -R --verbose $DRY_RUN --no-perms --ignore-time img img
+          EOF
