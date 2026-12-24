@@ -2,7 +2,7 @@ name: Pubblica su Aruba
 
 on:
   push:
-    branches: [main]
+    branches: [main, prova-pubblicazione] # sul ramo di prova non carica nulla
   workflow_dispatch:
     inputs:
       prova:
@@ -25,7 +25,7 @@ jobs:
       SITE_DIR: www.centrosaluteroma.it
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-      DRY_RUN: ${{ inputs.prova && '--dry-run' || '' }}
+      DRY_RUN: ${{ (github.ref != 'refs/heads/main' || inputs.prova) && '--dry-run' || '' }}
     steps:
       - uses: actions/checkout@v5
 
@@ -37,6 +37,25 @@ jobs:
           timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" \
             -servername "$FTP_HOST" </dev/null 2>&1 \
             | grep -E '^(subject|issuer)|Verif|Protocol|DNS:' || echo "::warning::FTPS non disponibile"
+
+      - name: Differenze con il sito online
+        if: github.ref != 'refs/heads/main'
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          mkdir /tmp/online
+          lftp --env-password -u "$FTP_USERNAME" "$FTP_HOST" <<EOF
+          set cmd:fail-exit yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set net:max-retries 2
+          set net:timeout 30
+          cd /$SITE_DIR
+          mirror -X .git/ -X old/ -X video/ -X img/ . /tmp/online
+          EOF
+          diff -rq --strip-trailing-cr -x .git -x .github -x img -x video /tmp/online . || true
+          # Impronte (senza a capo Windows) dei file online diversi, per confrontarle con la cronologia
+          diff -rq --strip-trailing-cr -x .git -x .github -x img -x video /tmp/online . | awk '/differ$/{print $2}' \
+            | while read -r f; do echo "IMPRONTA $(tr -d '\r' < "$f" | md5sum | cut -d' ' -f1) ${f#/tmp/online/}"; done
 
       - name: Caricamento
         run: |
