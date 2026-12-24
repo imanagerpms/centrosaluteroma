@@ -25,4 +25,4 @@ if (!isset($base_url)) {
     </div>
   </div>
 
-  <script src="<?php echo $base_url; ?>js/script.js"></script>
+  <script src="<?php echo $base_url; ?>js/script.js?v=<?php echo filemtime(__DIR__ . '/../js/script.js'); ?>"></script>

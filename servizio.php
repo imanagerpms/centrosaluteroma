@@ -40,7 +40,7 @@ $canonical    = 'https://' . ($_SERVER['HTTP_HOST'] ?? 'centrosaluteroma.it') . 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?php echo $base_url; ?>css/style.css">
+  <link rel="stylesheet" href="<?php echo $base_url; ?>css/style.css?v=<?php echo filemtime(__DIR__ . '/css/style.css'); ?>">
   <?php
   require_once __DIR__ . '/includes/ai-discovery.php';
   $csr_ai_page = [

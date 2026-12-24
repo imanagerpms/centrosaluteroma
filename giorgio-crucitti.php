@@ -62,8 +62,8 @@ function crucitti_video($v, $classe = '') {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/crucitti.css">
+  <link rel="stylesheet" href="css/style.css?v=<?php echo filemtime(__DIR__ . '/css/style.css'); ?>">
+  <link rel="stylesheet" href="css/crucitti.css?v=<?php echo filemtime(__DIR__ . '/css/crucitti.css'); ?>">
   <?php
   $csr_ai_page = [
     'canonical'   => $page_url,

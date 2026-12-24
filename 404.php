@@ -8,7 +8,7 @@ if (!isset($base_url)) $base_url = '';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pagina non trovata | Centro Salute Roma</title>
-  <link rel="stylesheet" href="<?php echo $base_url; ?>css/style.css">
+  <link rel="stylesheet" href="<?php echo $base_url; ?>css/style.css?v=<?php echo filemtime(__DIR__ . '/css/style.css'); ?>">
   <?php
   $csr_ai_page = [
     'title'       => 'Pagina non trovata | Centro Salute Roma',
