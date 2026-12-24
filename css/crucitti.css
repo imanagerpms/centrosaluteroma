@@ -459,3 +459,14 @@
     animation: none;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gc-path li.si-mostra::before {
+    transform-origin: 50% 0;
+    animation: gc-scende 900ms var(--ease-out) calc(var(--ritardo, 0ms) + 200ms) backwards;
+  }
+}
+
+@keyframes gc-scende {
+  from { transform: scaleY(0); }
+}

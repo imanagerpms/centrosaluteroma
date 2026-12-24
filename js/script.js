@@ -103,7 +103,7 @@
 
   // Close nav on resize to desktop (optional)
   window.addEventListener('resize', function () {
-    if (window.innerWidth >= 768) {
+    if (window.innerWidth >= 1024) {
       closeNav();
     }
   });
@@ -247,5 +247,62 @@
       link.replaceWith(frame);
       frame.focus();
     });
+  });
+})();
+
+/* Comparsa durante lo scorrimento: nasconde solo ciò che è ancora sotto la schermata */
+(function () {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var blocks = document.querySelectorAll([
+    '.section__title', '.section__intro', '.section__cta', '.prose > p', '.direttore',
+    '.card', '.event-card', '.orari-block', '.dove-siamo__info', '.dove-siamo__mappa',
+    '.contatti-info', '.contatti-grid .form', '.cta',
+    '.branche-page__intro', '.branche-card', '.branche-list__item',
+    '.branca-doctor', '.branca-methods li', '.branca-equipment li', '.branca-media__item',
+    '.gc-h2', '.gc-story__text p', '.gc-path li', '.gc-fields > div', '.gc-videos__group', '.gc-video'
+  ].join(','));
+
+  var observer = new IntersectionObserver(function (entries) {
+    var step = 0;
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      observer.unobserve(el);
+      el.style.setProperty('--ritardo', Math.min(step++, 6) * 80 + 'ms');
+      el.classList.add('si-mostra');
+      el.classList.remove('da-mostrare');
+      // A fine animazione l'elemento torna com'era, così gli effetti al passaggio del mouse funzionano
+      setTimeout(function () {
+        el.classList.remove('si-mostra');
+        el.style.removeProperty('--ritardo');
+      }, 2600);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  var below = Array.prototype.filter.call(blocks, function (el) {
+    return el.getBoundingClientRect().top > window.innerHeight;
+  });
+  below.forEach(function (el) {
+    el.classList.add('da-mostrare');
+    observer.observe(el);
+  });
+})();
+
+/* Home: evidenzia nel menu la sezione che si sta leggendo */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var links = {};
+  document.querySelectorAll('.nav a[href^="#"]').forEach(function (link) {
+    links[link.getAttribute('href').slice(1)] = link;
+  });
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      links[entry.target.id].classList.toggle('is-current', entry.isIntersecting);
+    });
+  }, { rootMargin: '-45% 0px -55% 0px' });
+  Object.keys(links).forEach(function (id) {
+    var section = document.getElementById(id);
+    if (section) observer.observe(section);
   });
 })();

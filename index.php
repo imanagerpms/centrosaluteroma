@@ -46,16 +46,16 @@
       <div class="container">
         <h2 id="chi-siamo-title" class="section__title">Chi siamo</h2>
         <div class="prose">
-          <b>Centro Salute Roma</b> nasce per offrire un punto di riferimento unico per la prevenzione, la diagnosi e la cura, con un approccio integrato e centrato sulla persona.
-Mettiamo insieme professionisti qualificati e percorsi clinici chiari, per aiutarti a ottenere risultati concreti e misurabili.
-<br/><br/>Crediamo nella qualità del tempo in visita: ascolto, chiarezza e spiegazioni semplici, senza fretta.
-Utilizziamo protocolli aggiornati e tecnologie affidabili, scegliendo sempre ciò che ha reale valore per il paziente.
-<br/><br/>Il nostro obiettivo è accompagnarti passo dopo passo, dalla prima valutazione al follow-up.
-Lavoriamo in équipe quando serve, così ogni specialista contribuisce al percorso in modo coordinato.
-<br/><br/>Ci occupiamo sia di esigenze acute che di gestione della cronicità, con piani personalizzati.
-<br/><br/>Accoglienza, riservatezza e organizzazione sono parte del servizio, non un dettaglio.
+          <p class="prose__lead"><b>Centro Salute Roma</b> nasce per offrire un punto di riferimento unico per la prevenzione, la diagnosi e la cura, con un approccio integrato e centrato sulla persona.
+Mettiamo insieme professionisti qualificati e percorsi clinici chiari, per aiutarti a ottenere risultati concreti e misurabili.</p>
+          <p>Crediamo nella qualità del tempo in visita: ascolto, chiarezza e spiegazioni semplici, senza fretta.
+Utilizziamo protocolli aggiornati e tecnologie affidabili, scegliendo sempre ciò che ha reale valore per il paziente.</p>
+          <p>Il nostro obiettivo è accompagnarti passo dopo passo, dalla prima valutazione al follow-up.
+Lavoriamo in équipe quando serve, così ogni specialista contribuisce al percorso in modo coordinato.</p>
+          <p>Ci occupiamo sia di esigenze acute che di gestione della cronicità, con piani personalizzati.</p>
+          <p>Accoglienza, riservatezza e organizzazione sono parte del servizio, non un dettaglio.
 Siamo a Roma e lavoriamo ogni giorno per rendere la salute più accessibile e più comprensibile.
-Centro Salute Roma: competenza, metodo e attenzione reale alle persone.
+Centro Salute Roma: competenza, metodo e attenzione reale alle persone.</p>
         </div>
         <div class="direttore">
           <div>
