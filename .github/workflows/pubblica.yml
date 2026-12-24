@@ -21,13 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      FTP_HOST: ftp.centrosaluteroma.it
+      FTP_HOST: ftplnx02.aruba.it # nome sul certificato di ftp.centrosaluteroma.it
       SITE_DIR: www.centrosaluteroma.it
       FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
       LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
       DRY_RUN: ${{ inputs.prova && '--dry-run' || '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Controllo sintassi PHP
         run: find . -name '*.php' -print0 | xargs -0 -n1 php -l

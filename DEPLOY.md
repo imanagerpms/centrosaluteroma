@@ -52,8 +52,9 @@ git commit -m "Descrizione delle modifiche"
 git push origin main
 ```
 
-Il push aggiorna solo GitHub. L’upload su Aruba avviene già con il salvataggio in Cursor (punto 1).  
-Se hai lasciato attivo anche il workflow GitHub Actions, a ogni push verrà comunque fatto un deploy su Aruba (puoi tenerlo come backup o disattivarlo se preferisci solo l’upload on save).
+Ogni push su `main` pubblica il sito su Aruba tramite il workflow `.github/workflows/pubblica.yml`
+(connessione FTP cifrata, non cancella mai file dal server). Usa i secret `FTP_USERNAME` e `FTP_PASSWORD`
+del repository. Da Actions si può avviare a mano in modalità prova, che elenca i file senza caricarli.
 
 ---
 
@@ -62,4 +63,4 @@ Se hai lasciato attivo anche il workflow GitHub Actions, a ogni push verrà comu
 | Azione              | Effetto                          |
 |---------------------|----------------------------------|
 | Salvi un file       | Upload immediato su Aruba        |
-| Push su Git         | Aggiorni il repository (e opzionalmente il deploy via Actions) |
+| Push su Git         | Aggiorni il repository e pubblichi su Aruba |
