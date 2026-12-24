@@ -10,6 +10,8 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # La cartella di Git non deve essere leggibile dal web
+  RewriteRule (^|/)\.git(/|$) - [F,L]
   RewriteRule ^index\.html$ index.php [R=301,L]
   RewriteRule ^privacy\.html$ privacy.php [R=301,L]
   RewriteRule ^branche\.php$ servizi.php [R=301,L]
