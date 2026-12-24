@@ -57,6 +57,13 @@ jobs:
           mirror -X .git/ -X old/ -X video/ -X img/ . /tmp/online
           EOF
           diff -rq --strip-trailing-cr -x .git -x .github -x img -x video /tmp/online . || true
+          # Impronte (senza a capo Windows) dei file online diversi, per confrontarle con la cronologia
+          diff -rq --strip-trailing-cr -x .git -x .github -x img -x video /tmp/online . | awk '/differ$/{print $2}' \
+            | while read -r f; do echo "IMPRONTA $(tr -d '\r' < "$f" | md5sum | cut -d' ' -f1) ${f#/tmp/online/}"; done
+          # Foto del dott. Crucitti: solo nomi di file
+          lftp --env-password -u "$FTP_USERNAME" -e "set ftp:ssl-force yes; set ftp:ssl-protect-data yes; cd /$SITE_DIR; find .; bye" "$FTP_HOST" \
+            | grep -v '/\.git/' | grep -iE 'crucit|giorgio|vcard|direttore' | sed 's/^/TROVATO /' || true
+          grep -c '^PHOTO' /tmp/online/vcard/*.vcf | sed 's/^/FOTO /' || true
 
       - name: Caricamento
         run: |
